@@ -87,6 +87,13 @@ h2{font-size:20px;border:0;padding:0 0 0 12px;margin:26px 0 14px;border-left:4px
 .aig div{background:linear-gradient(160deg,#f3efff,#eaf8ff);border-radius:12px;padding:10px 12px}
 .aig b{display:block;font-size:22px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .aig span{font-size:12px;color:#3d4560;line-height:1.5}
+.chat{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:14px;margin:12px 0;max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:88%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.75;white-space:pre-wrap}
+.bub.ai{background:linear-gradient(160deg,#f3efff,#eaf8ff);align-self:flex-start;border-top-left-radius:4px}
+.bub.me{background:linear-gradient(135deg,var(--acc),#4f7dff);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.askrow{display:flex;gap:8px}.askrow input{flex:1;font:inherit;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;outline:none}.askrow input:focus{border-color:var(--acc);box-shadow:0 0 0 3px #6d4aff22}
+.askrow button{background:linear-gradient(135deg,var(--acc),#4f7dff);color:#fff;border:0;border-radius:12px;padding:0 20px;font-weight:700;cursor:pointer}
+.btns{margin:10px 0;display:flex;gap:8px;flex-wrap:wrap}.btns .gh{background:#fff;color:var(--mut);border:1px solid var(--rule)}
 </style></head><body><div class="paper">
 <div class="meta"><span>AI TREND BRIEF</span><span>2026년 12월 4일 금요일 · 최근 2주 기준 (11/20~12/04)</span></div>
 <div class="mast">휴롬 홈쇼핑 트렌드 데일리</div><div class="sub">AI가 매일 읽는 건강 TV · 뉴스 트렌드</div>
@@ -134,12 +141,12 @@ h2{font-size:20px;border:0;padding:0 0 0 12px;margin:26px 0 14px;border-left:4px
 <div class="art"><div class="kick">계절 연결 · 뉴스 관심 높음</div><h3>김장 용품·보관 용기·음식물처리기</h3><p>김장 100건 이상. 1주차 방송과 직결됩니다. 음식물처리기는 김장 뒷정리 코너로 곁들입니다.</p><div class="prod">편성 연결 · 김장 뒷정리 + 제철 채소 즙</div></div>
 <div class="art"><div class="kick">선물 시즌 · 뉴스 관심 높음</div><h3>갱년기·부모님 선물용 건강식품</h3><p>갱년기 64건. 건강기능식품은 표현 제한이 커서, 원액기는 “부모님 아침 한 잔” 선물로 풀고 성분·효능은 말하지 않습니다.</p><div class="prod">편성 연결 · 2주차 선물 방송</div></div>
 <div class="basis">근거 · 구글뉴스 14일 기사 건수와 제 판단입니다. 실제 홈쇼핑 판매량·경쟁사 편성 자료는 아직 연결 전이라, 시장 점유율이나 매출 순위는 말할 수 없습니다.</div></div>
-<div class="pane" data-t="AI에게 시키기" data-g="제안"><h2>AI에게 바로 시키기</h2>
-<p class="lead" style="font-size:14px">이 공개 페이지에는 AI가 미리 만들어 둔 예시가 들어 있습니다(작성 12/4, 심의 금지어는 가려져 있습니다). 실시간 생성은 사내 서버 버전에서만 됩니다.</p>
-<div class="btns"><button onclick="askAI('opening')">쇼호스트 오프닝 멘트 써줘</button><button onclick="askAI('cue')">방송 큐시트 만들어줘</button></div>
-
-<div id="aiout" class="aiout">결과가 여기에 나옵니다.</div>
-<div class="basis">근거 · 위 탭의 2주 방송 트렌드 자료만 씁니다. 판매 데이터는 없어 매출 예측은 하지 않습니다. </div></div>
+<div class="pane" data-t="AI에게 시키기" data-g="제안"><h2>AI와 대화하기</h2>
+<p class="lead" style="font-size:14px">이 브리핑의 2주 방송 트렌드 자료를 읽은 AI와 이어서 대화합니다. 앞에서 한 말을 기억하니 "그럼 2번 안으로 멘트도 써 줘"처럼 이어 시키세요.</p>
+<div class="btns"><button onclick="qa('쇼호스트 오프닝 멘트를 1주차 방송 기준으로 써줘')">/멘트</button><button onclick="qa('1주차 방송 큐시트를 분 단위 표로 만들어줘')">/큐시트</button><button onclick="qa('방송 컨셉 3안을 비교하고 하나를 추천해줘')">/3안 비교</button><button onclick="qa('방금 답변에 심의상 문제될 표현이 있는지 점검하고 고쳐줘')">/심의점검</button><button class="gh" onclick="newChat()">새 대화</button></div>
+<div id="chat" class="chat"><div class="bub ai">안녕하세요. 이번 주 방송 트렌드 자료를 읽었습니다. 무엇을 도와드릴까요?</div></div>
+<div class="askrow"><input id="aiq" placeholder="예) 갱년기 주제로 가면 어때?" onkeydown="if(event.key==='Enter')qa()"><button id="sendb" onclick="qa()">보내기</button></div>
+<div class="basis">근거 · 위 탭의 2주 방송 트렌드 자료만 씁니다. 판매 데이터는 없어 매출 예측은 하지 않습니다. 하루 100회까지.</div></div>
 <div class="pane" data-t="건강 TV" data-g="방송 보기"><h2>건강 TV에서 나온 말</h2>
 <div class="q">“그냥 만만하게 생각할 게 아니었던 거죠.”<span>나는 몸신이다 · 채널A</span></div>
 <div class="q">“얼굴만 관리할 게 아니라 머리도 잘 지켜야 돼요.”<span>건강한 집 · TV조선</span></div>
@@ -161,6 +168,9 @@ var P=[].slice.call(document.querySelectorAll('.pane')),T=document.getElementByI
 P.forEach(function(p){var g=p.dataset.g||p.dataset.t;p.dataset.g=g;if(N.indexOf(g)<0)N.push(g)});
 N.forEach(function(g,i){var b=document.createElement('button');b.textContent=g;if(!i)b.className='on';
 b.onclick=function(){P.forEach(function(x){x.classList.toggle('on',x.dataset.g==g)});[].forEach.call(T.children,function(c){c.classList.toggle('on',c==b)});window.scrollTo(0,0)};T.appendChild(b)});
-var STATIC={"opening": "**[쇼호스트 오프닝 멘트 · 약 25초]**\n\n김장 끝나고 냉장고 가득 남은 김치를 보며 한숨 쉬신 적 있으시죠? 명절과 김장을 지나면 밥상이 자연스럽게 무거워지기 쉬운데요. 오늘은 겨울 제철 채소로 밥상 ", "cue": "## 1주차 큐시트 (총 50분)\n\n**컨셉:** 김장 끝, 가벼운 밥상 리셋 (원액기 제철 채소 즙 + 음식물처리기 보조)\n\n| 시작 | 분량 | 구간 | 화면·시연 | 멘트 방향 |\n|---|---|---|---|---|\n| 0:00 | 5분 | 오프닝 | 김장 후 식탁 사진, 제철 채소 진열 | 김장 시즌이 끝나고 기름진 식단이 이어지는 겨울 생활습관을 짚으며 시작 |\n| 5:00 | 5분 | 문제 제기 | 김장 후 남은 채소 정리 장면 | 남은 제철 채소를 버리지 않고 가볍게 챙기는 방법을 제안 |\n| 10:00 | 5분 | 제품 소개 | 원액기 전체 외관, 주요 구성품 | 원액기가 제철 채소와 과일을 간편하게 즙으로 만드는 도구임을 설명 |\n| 15:00 | 10분 | 시연 ① | 무·배추 잎·당근·사과"};
-function askAI(m){var o=document.getElementById('aiout');if(m=='ask'){o.textContent='이 공개 페이지에서는 자유 질문을 지원하지 않습니다. 아래 두 버튼의 예시만 볼 수 있습니다.';return}o.textContent=STATIC[m]}
+var H=[];function newChat(){H=[];document.getElementById('chat').innerHTML='<div class="bub ai">새 대화를 시작합니다. 무엇을 도와드릴까요?</div>'}
+function qa(t){var i=document.getElementById('aiq'),c=document.getElementById('chat'),b=document.getElementById('sendb');t=(t||i.value).trim();if(!t||b.disabled)return;i.value='';
+function add(r,x){var d=document.createElement('div');d.className='bub '+r;d.textContent=x;c.appendChild(d);c.scrollTop=c.scrollHeight;return d}
+add('me',t);H.push({role:'user',content:t});var w=add('ai','자료를 읽고 쓰는 중입니다… (10~20초)');b.disabled=true;
+fetch('api.json?'+Date.now()).then(function(r){return r.json()}).then(function(a){return fetch(a.u+'/b/'+a.t+'/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({msgs:H})})}).then(function(r){return r.json()}).then(function(j){w.textContent=j.a;H.push({role:'assistant',content:j.a})}).catch(function(){w.textContent='AI 서버에 연결되지 않았습니다. 사내 PC가 꺼져 있거나 주소가 바뀐 상태일 수 있어요. 잠시 뒤 다시 보내 주세요.';H.pop()}).then(function(){b.disabled=false;c.scrollTop=c.scrollHeight})}
 </script></body></html>
